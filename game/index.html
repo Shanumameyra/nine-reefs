@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nine Reefs — Duel of the Turning Tide</title>
+<link rel="stylesheet" href="./styles/table.css">
+<link rel="stylesheet" href="./styles/cards.css">
+</head>
+<body>
+<main id="stage" aria-label="Nine Reefs card duel">
+  <!-- Opponent bar -->
+  <header id="foe-bar" class="duelist-bar foe">
+    <div class="avatar foe-avatar" aria-hidden="true"><span class="avatar-glyph">☾</span></div>
+    <div class="duelist-id">
+      <div class="duelist-name">MARA <span class="duelist-title">Keeper of the Turning Tide</span></div>
+      <div class="life-row">
+        <div class="life-bar"><div id="foe-life-fill" class="life-fill foe-fill"></div></div>
+        <div id="foe-life" class="life-number">♥ 24</div>
+        <div id="foe-reefs" class="reefs-won" title="Reefs won">◆ 0</div>
+      </div>
+    </div>
+    <div id="foe-hand" class="foe-hand" aria-label="Mara's hand, face down"></div>
+    <div class="pile-counts">
+      <div id="foe-energy" class="energy-orbs" title="Mara's energy"></div>
+      <div id="foe-deck" class="deck-count">Deck 27</div>
+    </div>
+  </header>
+
+  <!-- Round banner -->
+  <div id="banner" role="status">
+    <span id="round-label">ROUND 1</span>
+    <span id="banner-text">Your move — play cards to the reefs</span>
+    <span id="threat-text"></span>
+  </div>
+
+  <!-- The three reefs -->
+  <section id="reefs" aria-label="The three reefs"></section>
+
+  <!-- Player bar + hand -->
+  <footer id="player-zone">
+    <div id="player-bar" class="duelist-bar player">
+      <div class="avatar player-avatar" aria-hidden="true"><span class="avatar-glyph">≈</span></div>
+      <div class="duelist-id">
+        <div class="duelist-name">YOU <span class="duelist-title">Tidecaller</span></div>
+        <div class="life-row">
+          <div class="life-bar"><div id="player-life-fill" class="life-fill player-fill"></div></div>
+          <div id="player-life" class="life-number">♥ 24</div>
+          <div id="player-reefs" class="reefs-won" title="Reefs won">◆ 0</div>
+        </div>
+        <div id="player-energy" class="energy-orbs" title="Your energy"></div>
+      </div>
+      <div id="player-deck" class="deck-count">Deck 27</div>
+    </div>
+
+    <div id="hand" aria-label="Your hand"></div>
+
+    <div id="controls">
+      <button id="end-turn" type="button">End Turn <span class="key">Space</span></button>
+      <div id="hint">Click a card, then a reef.<br>Keys 1–7 select · Q W E play · H help · M mute</div>
+      <div id="log" aria-label="Duel log"></div>
+    </div>
+  </footer>
+
+  <div id="floaters" aria-hidden="true"></div>
+  <p id="status" role="status" aria-live="polite"></p>
+
+  <!-- Title screen -->
+  <section id="title-screen" class="screen">
+    <div class="title-inner">
+      <div class="title-kicker">A DUEL OF COUNTERS · THREE REEFS · ONE TIDE</div>
+      <h1>NINE&nbsp;REEFS</h1>
+      <div class="title-sub">Duel of the Turning Tide</div>
+      <div id="title-fan" aria-hidden="true"></div>
+      <div class="title-rules">
+        <p><strong>Win a reef, wound your rival.</strong> Each round one duelist leads,
+        the other answers, then the three reefs clash — the stronger side deals the
+        difference. Bring Mara from <strong>♥ 24</strong> to zero.</p>
+        <p class="counter-line">
+          <span class="chip tide-chip">≈ Tide</span> douses
+          <span class="chip ember-chip">▲ Ember</span> burns
+          <span class="chip grove-chip">❀ Grove</span> drinks
+          <span class="chip tide-chip">≈ Tide</span> ·
+          <span class="chip moon-chip">☾ Moon</span> eclipses the costly
+          <strong>(+2 power)</strong>
+        </p>
+        <p>Every card also fires its gift: Ember scorches, Tide draws, Grove heals, Moon grants energy.</p>
+      </div>
+      <div class="difficulty" role="group" aria-label="Difficulty">
+        <button type="button" data-difficulty="calm" class="diff-btn">Calm Seas</button>
+        <button type="button" data-difficulty="storm" class="diff-btn selected">Storm Duel</button>
+      </div>
+      <button id="start-btn" type="button">⚔ &nbsp;Begin the Duel</button>
+      <div class="title-keys">Mouse or keyboard · 1–7 select a card · Q W E choose a reef · Space ends your turn</div>
+    </div>
+  </section>
+
+  <!-- Help overlay -->
+  <section id="help-screen" class="screen hidden">
+    <div class="panel">
+      <h2>How the tide turns</h2>
+      <ul>
+        <li><strong>Energy</strong> refills each round and grows 3 → 7. A card's cost is its top-left orb.</li>
+        <li><strong>Lead &amp; answer:</strong> the leader plays face-up first, the other counters with full sight. The lead swaps every round.</li>
+        <li><strong>Counters (+2):</strong> Tide beats Ember, Ember beats Grove, Grove beats Tide. Moon gains +2 when the other side spent more energy on that reef.</li>
+        <li><strong>Gifts:</strong> ▲ Scorch deals 1 now · ≈ Flow draws 1 · ❀ Bloom heals 2 · ☾ Eclipse gains 1 energy.</li>
+        <li><strong>Reefs</strong> hold at most 2 cards per side. Winning one deals the power difference (max 9).</li>
+        <li>Draw 2 each round. First to reduce the other to ♥ 0 takes the Nine Reefs.</li>
+      </ul>
+      <button id="help-close" type="button">Back to the duel</button>
+    </div>
+  </section>
+
+  <!-- Win / loss screen -->
+  <section id="end-screen" class="screen hidden">
+    <div class="title-inner">
+      <div id="end-emblem" aria-hidden="true">♛</div>
+      <h1 id="end-title">VICTORY</h1>
+      <div id="end-sub" class="title-sub">The tide turns for you.</div>
+      <div id="end-stats"></div>
+      <button id="again-btn" type="button">↻ &nbsp;Duel Again</button>
+      <div class="title-keys">Press R to duel again</div>
+    </div>
+  </section>
+</main>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
